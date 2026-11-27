@@ -36,6 +36,7 @@
 /* Promocja dla pierwszych klientów: liczba miejsc i rabat ustawiane w panelu (Podłączenia), zapisywane w /ustawienia.js */
 (function(){
  function run(c){
+  var fz=document.getElementById('lpform');if(fz&&fz.getAttribute('data-zrodlo')==='marketing')return; /* na landingu reklam jest własna oferta: miesiąc gratis */
   var left=+c.promo||0,max=+c.promoMax||5,rab=+c.promoRabat||50;if(left<1||rab<1||rab>90)return;
   function fmt(n){n=Math.round(n);var s=String(n);return s.length>3?s.slice(0,-3)+' '+s.slice(-3):s;}
   function word(n){if(n===1)return 'Zostało 1 miejsce';var d=n%10,t=n%100;return (d>=2&&d<=4&&(t<12||t>14))?'Zostały '+n+' miejsca':'Zostało '+n+' miejsc';}
@@ -63,6 +64,7 @@
  if(fc&&fm){var src=fm.getAttribute('data-zrodlo')||'strona';
   var M={strona:[['Nowe zapytanie ze strony','Anna: proszę o wycenę strony'],['Nowe zapytanie ze strony','Tomasz zostawił numer telefonu'],['Klient czeka na kontakt','zapytanie sprzed 2 minut']],
    sklep:[['Nowe zamówienie #1043','opłacone, etykieta gotowa'],['Stany zaktualizowane','ceny z hurtowni pobrane w nocy'],['Faktura wysłana','zamówienie #1042, automatycznie']],
+   marketing:[['Nowe zapytanie z reklamy Google','Marek: proszę o kontakt'],['Klient zadzwonił z reklamy','kliknięcie w numer telefonu'],['Nowe zapytanie z Facebooka','Anna zostawiła numer']],
    automatyzacja:[['Faktura wysłana automatycznie','klient dostał ją mailem'],['Oferta gotowa w 1 minutę','PDF wysłany do klienta'],['Przypomnienie wysłane','klient potwierdził wizytę']]}[src]||[];
   if(M.length){var n=document.createElement('div');n.className='lp-ntf';n.setAttribute('aria-hidden','true');
    n.innerHTML='<span class="lp-ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="lp-nt"><b></b><small></small></span><em>teraz</em>';
