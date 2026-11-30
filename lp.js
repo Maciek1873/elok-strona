@@ -77,3 +77,11 @@
   setInterval(function(){if(stop||rs.scrollWidth<=rs.clientWidth+4)return;var c=rs.querySelector('.lp-rc');if(!c)return;var w=c.offsetWidth+12;
    rs.scrollTo({left:(rs.scrollLeft+w+4>=rs.scrollWidth-rs.clientWidth+w)?0:rs.scrollLeft+w,behavior:'smooth'});},3200);}
 })();
+/* Google Ads: konwersja „Na stronie ponad 30 s” – liczymy tylko czas, gdy karta jest widoczna */
+(function(){
+ var SEND='AW-18555564633/9sTsCMHypcIdENnk_Y9F',need=30000,acc=0,last=Date.now(),done=false,vis=!document.hidden;
+ function tick(){if(done)return;var n=Date.now();if(vis)acc+=n-last;last=n;
+  if(acc>=need){done=true;try{if(window.gtag)gtag('event','conversion',{send_to:SEND});if(window.elokEv)elokEv('pobyt_30s');}catch(e){}}}
+ document.addEventListener('visibilitychange',function(){tick();vis=!document.hidden;last=Date.now();});
+ var t=setInterval(function(){tick();if(done)clearInterval(t);},1000);
+})();
